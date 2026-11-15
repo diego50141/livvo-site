@@ -14,7 +14,7 @@ export const GET: APIRoute = async ({ site }) => {
 
 > Livvo es una plataforma de WhatsApp con inteligencia artificial para inmobiliarias, constructoras, desarrolladoras y administradores de propiedad horizontal en Colombia y Latinoamérica. Son dos productos: Luisa, la agente de IA que prospecta, califica leads, agenda citas y atiende 24/7; y Livvo Chat, la plataforma donde el equipo comercial gestiona conversaciones, propiedades y negocios.
 
-Livvo Tecnologia SAS (NIT 1121923287-1) tiene sede en Bogotá, Colombia, y opera 100% sobre WhatsApp Business API (Meta).
+Livvo, operada por Diego Alejandro Alfonso Rodríguez (persona natural, diego@livvo.tech), tiene sede en Bogotá, Colombia, y opera 100% sobre WhatsApp Business API (Meta).
 
 ## Productos
 

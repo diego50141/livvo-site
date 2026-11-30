@@ -1,12 +1,12 @@
 // Checkout de /planes — /api/checkout/?seats=<n>&portals=<0|1>&billing=<monthly|annual>
 //
 // Función de Vercel (no parte del sitio estático). El botón "Comenzar ahora" de /planes
-// apunta aquí con la selección de la calculadora. La función recalcula el pago inicial en el
+// apunta aquí con la selección de la calculadora. La función recalcula el monto en el
 // servidor (nunca confía en un monto que venga del navegador), firma la transacción con el
 // secreto de integridad de Wompi y redirige al Web Checkout con el valor prellenado.
 //
-// Pago inicial = implementación + primer mes. En anual: implementación + 10 meses (paga 10,
-// recibe 12).
+// Cobra solo la mensualidad: el primer mes, o en anual los 10 meses del año (paga 10,
+// recibe 12). La implementación NO se cobra aquí; se cobra aparte.
 //
 // Variables de entorno (Vercel → Settings → Environment Variables):
 //   WOMPI_PUBLIC_KEY        llave pública del comercio (pub_prod_… o pub_test_…)
@@ -19,9 +19,6 @@ import { createHash, randomBytes } from 'node:crypto';
 
 const PER_SEAT = 300000;
 const PORTALS_MONTHLY = 200000;
-const IMPL_BASE = 700000;
-const IMPL_EXTRA_SEAT = 200000;
-const IMPL_PORTALS = 300000;
 const ANNUAL_MONTHS_PAID = 10;
 const MAX_SEATS = 60;
 
@@ -47,8 +44,7 @@ export async function GET(request: Request): Promise<Response> {
   const annual = params.get('billing') === 'annual';
 
   const monthly = PER_SEAT * seats + (portals ? PORTALS_MONTHLY : 0);
-  const setup = IMPL_BASE + IMPL_EXTRA_SEAT * (seats - 1) + (portals ? IMPL_PORTALS : 0);
-  const amount = setup + (annual ? monthly * ANNUAL_MONTHS_PAID : monthly);
+  const amount = annual ? monthly * ANNUAL_MONTHS_PAID : monthly;
 
   const publicKey = env('WOMPI_PUBLIC_KEY');
   const integritySecret = env('WOMPI_INTEGRITY_SECRET');
@@ -57,7 +53,7 @@ export async function GET(request: Request): Promise<Response> {
     const message =
       `Hola equipo livvo, quiero comenzar con el plan de ${seats} ${seats === 1 ? 'asesor' : 'asesores'}` +
       `${portals ? ' con integración de portales' : ''}, pago ${annual ? 'anual' : 'mensual'}` +
-      ` (pago inicial ${fmtCop(amount)} COP)`;
+      ` (${fmtCop(amount)} COP)`;
     return redirect(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`);
   }
 

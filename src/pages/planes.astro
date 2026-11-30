@@ -51,7 +51,7 @@ const USD_COP_RATE = 3300;
               <p class="seat-card__tagline" id="seat-tagline">Un plan que crece con tu equipo.</p>
             </div>
             <div class="seat-card__cta">
-              <!-- El script cambia el href a /api/checkout/ (Wompi con el pago inicial prellenado).
+              <!-- El script cambia el href a /api/checkout/ (Wompi con la mensualidad prellenada).
                    Sin JavaScript queda el enlace a WhatsApp. -->
               <Button variant="primary" href={WHATSAPP_URL} id="seat-cta">Comenzar ahora →</Button>
             </div>
@@ -83,8 +83,8 @@ const USD_COP_RATE = 3300;
             Implementación inicial: <strong id="seat-setup">$900.000</strong> COP · pago único
           </p>
           <p class="seat-card__setup seat-card__due">
-            Pago inicial: <strong id="seat-due">$1.500.000</strong> COP
-            <span id="seat-due-detail">(implementación + primer mes)</span> · pago seguro con Wompi
+            Pagas hoy: <strong id="seat-due">$600.000</strong> COP
+            <span id="seat-due-detail">(primer mes)</span> · pago seguro con Wompi. La implementación se cobra aparte.
           </p>
 
           <hr class="seat-card__divider" />
@@ -168,12 +168,11 @@ const USD_COP_RATE = 3300;
     const setup = IMPL_BASE + IMPL_EXTRA_SEAT * (seats - 1) + (portals ? IMPL_PORTALS : 0);
     seatSetupEl.textContent = fmtCop(setup);
 
-    // Pago inicial = implementación + primer mes (o el año, en anual). El monto real lo
-    // recalcula y firma api/checkout.ts; aquí solo se muestra y se pasa la selección.
-    seatDueEl.textContent = fmtCop(setup + (isAnnual ? yearly : monthly));
-    seatDueDetailEl.textContent = isAnnual
-      ? '(implementación + 12 meses)'
-      : '(implementación + primer mes)';
+    // El botón cobra solo la mensualidad (primer mes, o el año en anual); la implementación
+    // se cobra aparte. El monto real lo recalcula y firma api/checkout.ts; aquí solo se
+    // muestra y se pasa la selección.
+    seatDueEl.textContent = fmtCop(isAnnual ? yearly : monthly);
+    seatDueDetailEl.textContent = isAnnual ? '(12 meses, pagas 10)' : '(primer mes)';
     seatCtaEl.href =
       '/api/checkout/?seats=' + seats + '&portals=' + (portals ? 1 : 0) +
       '&billing=' + (isAnnual ? 'annual' : 'monthly');

@@ -129,7 +129,6 @@ const integrationRows = [
     { name: 'Fincaraíz', cat: 'Portal', src: '/integrations/fincaraiz.png' },
     { name: 'Metrocuadrado', cat: 'Portal', src: '/integrations/metrocuadrado.png' },
     { name: 'Ciencuadras', cat: 'Portal', src: '/integrations/ciencuadras.svg' },
-    { name: 'Century 21', cat: 'Red inmobiliaria', src: '/integrations/century21.svg' },
   ],
 ];
 
@@ -319,8 +318,8 @@ const faqItems = [
         {integrationRows.map((row, i) => (
           <div class="integrations__marquee">
             <div class:list={['integrations__track', { 'integrations__track--reverse': i % 2 === 1 }]}>
-              {[0, 1].map((copy) => (
-                <div class="integrations__group" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {[0, 1, 2, 3].map((copy) => (
+                <div class="integrations__group" aria-hidden={copy > 0 ? 'true' : undefined}>
                   {row.map(({ name, cat, src }) => (
                     <span class="integration-pill" title={`${name} · ${cat}`}>
                       <img class="integration-pill__logo" src={src} alt={name} loading="lazy" />
@@ -620,11 +619,11 @@ const faqItems = [
     gap: var(--space-6);
     width: max-content;
     padding-block: var(--space-2);
-    animation: integrations-scroll 40s linear infinite;
+    animation: integrations-scroll 70s linear infinite;
   }
   .integrations__track--reverse {
     animation-direction: reverse;
-    animation-duration: 48s;
+    animation-duration: 84s;
   }
   .integrations__group {
     display: flex;

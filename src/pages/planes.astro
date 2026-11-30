@@ -6,22 +6,28 @@ import Section from '../components/Section.astro';
 import Footer from '../components/Footer.astro';
 import { WHATSAPP_URL } from '../config';
 
-// Iteración 5 (22 sep 2026) — un solo plan "Estándar" (antes "Crece"), sin Corporativo
-// ni tarjeta de implementación aparte. Precio en COP (moneda real de cobro — Wompi solo
-// factura en COP, ver autopago del CRM) con un "≈ US$" de referencia debajo, mismo
-// lenguaje visual que facilia.app/pricing (precio grande + conversión pequeña al lado,
-// CTA junto al precio). Tasa de referencia: TRM ~$3.193 COP/USD (sep-2026), redondeada.
-// Fórmula: $45.000 + $154.000 × asesores — el piso en 1 asesor queda en $199.000. La
-// fórmula NO se muestra al cliente, solo el resultado. Detalle: pricing_livvo.md §8.
-const ESTANDAR_BASE = 45000;
-const ESTANDAR_PER_SEAT = 154000;
-const ESTANDAR_ANNUAL_DISCOUNT = 0.8;
-const USD_COP_RATE = 3200;
+// Iteración 6 (30 nov 2026) — precio plano por asesor con IA, según la pestaña "Planes"
+// del modelo "Modelo de costos y gastos SaaS Livvo" (ver pricing_livvo.md y
+// copy_planes_v4.md en go_to_market_livvo). Una sola tarjeta con calculadora: con 1 asesor
+// se llama "Agente independiente", desde 2 "Inmobiliaria".
+//   Mensualidad: $300.000 por asesor + $200.000 si incluye portales.
+//   Implementación (pago único): $700.000 + $200.000 por asesor adicional + $300.000 con portales.
+//   Cada asesor incluye hasta 500 conversaciones atendidas por IA al mes.
+//   Anual: paga 10 meses y recibe 12 (propuesta del 30 nov, por confirmar).
+// Precio en COP (Wompi solo factura en COP) con un "≈ US$" de referencia. TRM del modelo: $3.300.
+const PER_SEAT = 300000;
+const PORTALS_MONTHLY = 200000;
+const IMPL_BASE = 700000;
+const IMPL_EXTRA_SEAT = 200000;
+const IMPL_PORTALS = 300000;
+const CONVERSATIONS_PER_SEAT = 500;
+const ANNUAL_MONTHS_PAID = 10;
+const USD_COP_RATE = 3300;
 ---
 
 <Base
   title="Planes y precios — Livvo"
-  description="Un solo plan de autoservicio que crece con tu equipo. Luisa IA y CRM inmobiliario incluidos, sin límite de conversaciones."
+  description="Un plan que crece con tu equipo: $300.000 COP al mes por asesor, con Luisa IA y CRM inmobiliario incluidos. Hasta 500 conversaciones atendidas por IA por asesor."
 >
   <Navbar />
 
@@ -32,17 +38,17 @@ const USD_COP_RATE = 3200;
           Mensual
         </button>
         <button type="button" class="billing-toggle__btn" data-billing="annual">
-          Anual <span class="billing-toggle__badge">Ahorra 20 %</span>
+          Anual <span class="billing-toggle__badge">Paga 10, recibe 12</span>
         </button>
       </div>
 
       <div class="pricing-single fade-up">
-        <!-- ESTÁNDAR — único plan, calculadora en vivo por asesor -->
+        <!-- Plan único con calculadora en vivo: 1 asesor = Agente independiente, 2+ = Inmobiliaria -->
         <div class="seat-card">
           <div class="seat-card__top">
             <div>
-              <div class="seat-card__name">Estándar</div>
-              <p class="seat-card__tagline">Un plan para todo tu equipo. Sin límite de conversaciones.</p>
+              <div class="seat-card__name" id="seat-plan-name">Inmobiliaria</div>
+              <p class="seat-card__tagline" id="seat-tagline">Un plan que crece con tu equipo.</p>
             </div>
             <div class="seat-card__cta">
               <Button variant="primary" href={WHATSAPP_URL} target="_blank">Comenzar ahora →</Button>
@@ -50,19 +56,30 @@ const USD_COP_RATE = 3200;
           </div>
 
           <div class="seat-card__price">
-            <span class="seat-card__amount" id="seat-price">$353.000</span>
+            <span class="seat-card__amount" id="seat-price">$600.000</span>
             <span class="seat-card__period" id="seat-period">COP / mes</span>
           </div>
-          <p class="seat-card__usd" id="seat-price-usd">≈ US$110/mes</p>
+          <p class="seat-card__usd" id="seat-price-usd">≈ US$182/mes</p>
+          <p class="seat-card__note" id="seat-note">Hasta 1.000 conversaciones atendidas por IA al mes</p>
 
-          <div class="seat-stepper">
-            <span class="seat-stepper__label">Asesores</span>
-            <div class="seat-stepper__control">
-              <button type="button" id="seat-dec" aria-label="Quitar un asesor">−</button>
-              <span class="seat-stepper__value" id="seat-count">2</span>
-              <button type="button" id="seat-inc" aria-label="Sumar un asesor">+</button>
+          <div class="seat-options">
+            <div class="seat-stepper">
+              <span class="seat-stepper__label">Asesores</span>
+              <div class="seat-stepper__control">
+                <button type="button" id="seat-dec" aria-label="Quitar un asesor">−</button>
+                <span class="seat-stepper__value" id="seat-count">2</span>
+                <button type="button" id="seat-inc" aria-label="Sumar un asesor">+</button>
+              </div>
             </div>
+            <label class="seat-addon">
+              <input type="checkbox" id="seat-portals" />
+              <span>Integración con Fincaraíz y Metrocuadrado <strong>+$200.000 COP / mes</strong></span>
+            </label>
           </div>
+
+          <p class="seat-card__setup">
+            Implementación inicial: <strong id="seat-setup">$900.000</strong> COP · pago único
+          </p>
 
           <hr class="seat-card__divider" />
           <p class="seat-card__includes">Todo lo que incluye</p>
@@ -84,10 +101,10 @@ const USD_COP_RATE = 3200;
         <span>Facturación en pesos colombianos</span>
       </div>
       <p class="pricing-fineprint fade-up">
-        El precio de Estándar escala con la cantidad de asesores de tu equipo — no con el número de conversaciones. Luisa IA no tiene límite de conversaciones. El cobro es en pesos colombianos; el valor en dólares es solo de referencia.
+        $300.000 COP al mes por asesor. Cada asesor incluye hasta 500 conversaciones atendidas por IA al mes; solo cuentan las que atiende Luisa. La implementación es un pago único: $700.000 por el primer asesor y $200.000 por cada asesor adicional. El cobro es en pesos colombianos; el valor en dólares es solo de referencia.
       </p>
       <div class="pricing-cta fade-up">
-        <p>¿No sabes cuántos asesores necesitas? Te ayudamos a elegir.</p>
+        <p>¿Necesitas integración con tu CRM, varios números de WhatsApp o un plan para un equipo grande? Armamos uno a tu medida.</p>
         <Button href={WHATSAPP_URL} target="_blank" size="lg">Solicitar demo →</Button>
       </div>
     </Section>
@@ -96,30 +113,54 @@ const USD_COP_RATE = 3200;
   <Footer />
 </Base>
 
-<script define:vars={{ ESTANDAR_BASE, ESTANDAR_PER_SEAT, ESTANDAR_ANNUAL_DISCOUNT, USD_COP_RATE }}>
-  // Toggle mensual/anual — mismo interruptor visual que antes, ahora también recalcula
-  // el precio por asesor de Estándar en vez de solo swapear un dato estático.
+<script define:vars={{ PER_SEAT, PORTALS_MONTHLY, IMPL_BASE, IMPL_EXTRA_SEAT, IMPL_PORTALS, CONVERSATIONS_PER_SEAT, ANNUAL_MONTHS_PAID, USD_COP_RATE }}>
+  // Calculadora: asesores + adicional de portales + toggle mensual/anual.
   const billingBtns = Array.from(document.querySelectorAll('[data-billing]'));
   let isAnnual = false;
 
-  const fmtCop = (n) => '$' + Math.round(n).toLocaleString('es-CO');
-  const fmtUsd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  // Separador de miles fijo: no depende del locale del navegador.
+  const group = (n, sep) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  const fmtCop = (n) => '$' + group(n, '.');
+  const fmtUsd = (n) => '$' + group(n, ',');
   const seatCountEl = document.getElementById('seat-count');
   const seatPriceEl = document.getElementById('seat-price');
   const seatPeriodEl = document.getElementById('seat-period');
   const seatPriceUsdEl = document.getElementById('seat-price-usd');
+  const seatNoteEl = document.getElementById('seat-note');
+  const seatSetupEl = document.getElementById('seat-setup');
+  const seatPlanNameEl = document.getElementById('seat-plan-name');
+  const seatTaglineEl = document.getElementById('seat-tagline');
+  const seatPortalsEl = document.getElementById('seat-portals');
   const seatDecBtn = document.getElementById('seat-dec');
   const seatIncBtn = document.getElementById('seat-inc');
   let seats = 2;
 
   function renderSeatPrice() {
+    const portals = seatPortalsEl.checked;
     seatCountEl.textContent = String(seats);
-    const monthly = ESTANDAR_BASE + ESTANDAR_PER_SEAT * seats;
-    const total = isAnnual ? monthly * ESTANDAR_ANNUAL_DISCOUNT : monthly;
+    seatPlanNameEl.textContent = seats === 1 ? 'Agente independiente' : 'Inmobiliaria';
+    seatTaglineEl.textContent =
+      seats === 1
+        ? 'Luisa agenda tus citas mientras tú muestras propiedades.'
+        : 'Un plan que crece con tu equipo.';
+
+    const monthly = PER_SEAT * seats + (portals ? PORTALS_MONTHLY : 0);
+    const yearly = monthly * ANNUAL_MONTHS_PAID;
+    const total = isAnnual ? yearly / 12 : monthly;
     seatPriceEl.textContent = fmtCop(total);
     seatPeriodEl.textContent = isAnnual ? 'COP / mes · pago anual' : 'COP / mes';
     seatPriceUsdEl.textContent = '≈ US' + fmtUsd(total / USD_COP_RATE) + '/mes';
+
+    const conversations = 'Hasta ' + group(CONVERSATIONS_PER_SEAT * seats, '.') + ' conversaciones atendidas por IA al mes';
+    seatNoteEl.textContent = isAnnual
+      ? conversations + ' · ' + fmtCop(yearly) + ' COP al año'
+      : conversations;
+
+    const setup = IMPL_BASE + IMPL_EXTRA_SEAT * (seats - 1) + (portals ? IMPL_PORTALS : 0);
+    seatSetupEl.textContent = fmtCop(setup);
   }
+
+  seatPortalsEl.addEventListener('change', renderSeatPrice);
 
   seatDecBtn.addEventListener('click', () => {
     seats = Math.max(1, seats - 1);
@@ -237,9 +278,25 @@ const USD_COP_RATE = 3200;
   .seat-card__period { font-size: 15px; font-weight: 400; color: var(--muted); }
   .seat-card__usd { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
+  .seat-card__note { font-size: 13px; color: var(--muted); margin-top: var(--space-2); }
+  .seat-card__setup { font-size: 14px; color: var(--muted); margin-top: var(--space-4); }
+  .seat-card__setup strong { color: var(--navy); font-variant-numeric: tabular-nums; }
+
+  .seat-options {
+    display: flex; align-items: center; flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+  .seat-addon {
+    display: flex; align-items: center; gap: var(--space-2);
+    font-size: 13px; color: var(--navy); cursor: pointer;
+  }
+  .seat-addon input { width: 16px; height: 16px; accent-color: var(--teal-deep); flex: none; }
+  .seat-addon strong { white-space: nowrap; }
+
   .seat-stepper {
     display: flex; align-items: center; justify-content: space-between;
-    margin-top: var(--space-6);
+    flex: 1 1 220px;
     padding: var(--space-3) var(--space-4);
     background: var(--gray-bg);
     border: 1px solid var(--border);

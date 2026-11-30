@@ -51,7 +51,9 @@ const USD_COP_RATE = 3300;
               <p class="seat-card__tagline" id="seat-tagline">Un plan que crece con tu equipo.</p>
             </div>
             <div class="seat-card__cta">
-              <Button variant="primary" href={WHATSAPP_URL} target="_blank">Comenzar ahora →</Button>
+              <!-- El script cambia el href a /api/checkout/ (Wompi con el pago inicial prellenado).
+                   Sin JavaScript queda el enlace a WhatsApp. -->
+              <Button variant="primary" href={WHATSAPP_URL} id="seat-cta">Comenzar ahora →</Button>
             </div>
           </div>
 
@@ -79,6 +81,10 @@ const USD_COP_RATE = 3300;
 
           <p class="seat-card__setup">
             Implementación inicial: <strong id="seat-setup">$900.000</strong> COP · pago único
+          </p>
+          <p class="seat-card__setup seat-card__due">
+            Pago inicial: <strong id="seat-due">$1.500.000</strong> COP
+            <span id="seat-due-detail">(implementación + primer mes)</span> · pago seguro con Wompi
           </p>
 
           <hr class="seat-card__divider" />
@@ -131,6 +137,9 @@ const USD_COP_RATE = 3300;
   const seatPlanNameEl = document.getElementById('seat-plan-name');
   const seatTaglineEl = document.getElementById('seat-tagline');
   const seatPortalsEl = document.getElementById('seat-portals');
+  const seatDueEl = document.getElementById('seat-due');
+  const seatDueDetailEl = document.getElementById('seat-due-detail');
+  const seatCtaEl = document.getElementById('seat-cta');
   const seatDecBtn = document.getElementById('seat-dec');
   const seatIncBtn = document.getElementById('seat-inc');
   let seats = 2;
@@ -158,6 +167,16 @@ const USD_COP_RATE = 3300;
 
     const setup = IMPL_BASE + IMPL_EXTRA_SEAT * (seats - 1) + (portals ? IMPL_PORTALS : 0);
     seatSetupEl.textContent = fmtCop(setup);
+
+    // Pago inicial = implementación + primer mes (o el año, en anual). El monto real lo
+    // recalcula y firma api/checkout.ts; aquí solo se muestra y se pasa la selección.
+    seatDueEl.textContent = fmtCop(setup + (isAnnual ? yearly : monthly));
+    seatDueDetailEl.textContent = isAnnual
+      ? '(implementación + 12 meses)'
+      : '(implementación + primer mes)';
+    seatCtaEl.href =
+      '/api/checkout/?seats=' + seats + '&portals=' + (portals ? 1 : 0) +
+      '&billing=' + (isAnnual ? 'annual' : 'monthly');
   }
 
   seatPortalsEl.addEventListener('change', renderSeatPrice);
@@ -264,7 +283,8 @@ const USD_COP_RATE = 3300;
   .seat-card__price {
     display: flex;
     align-items: baseline;
-    gap: var(--space-2);
+    flex-wrap: wrap; /* en móvil, con precios de 7 cifras el periodo baja a otra línea */
+    gap: 0 var(--space-2);
     margin-top: var(--space-6);
   }
   .seat-card__amount {
@@ -281,6 +301,7 @@ const USD_COP_RATE = 3300;
   .seat-card__note { font-size: 13px; color: var(--muted); margin-top: var(--space-2); }
   .seat-card__setup { font-size: 14px; color: var(--muted); margin-top: var(--space-4); }
   .seat-card__setup strong { color: var(--navy); font-variant-numeric: tabular-nums; }
+  .seat-card__due { margin-top: var(--space-1); }
 
   .seat-options {
     display: flex; align-items: center; flex-wrap: wrap;
@@ -332,6 +353,9 @@ const USD_COP_RATE = 3300;
   .seat-card__check { color: var(--teal); font-weight: 700; flex: none; }
 
   @media (max-width: 640px) {
+    /* El periodo va siempre en su propia línea: así la tarjeta no cambia de alto
+       (ni mueve el stepper bajo el dedo) cuando el precio pasa de 6 a 7 cifras. */
+    .seat-card__price { flex-direction: column; align-items: flex-start; }
     .seat-card__features { grid-template-columns: 1fr; }
     .seat-card__top { flex-direction: column; }
     .seat-card__cta :global(.btn) { width: 100%; }

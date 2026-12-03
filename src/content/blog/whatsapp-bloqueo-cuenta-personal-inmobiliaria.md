@@ -206,7 +206,7 @@ La idea no es enviar más mensajes, sino que cada conversación tenga un lugar d
 
 Si el WhatsApp que te preocupa es el de tu inmobiliaria o negocio, la siguiente lectura es [Cómo evitar bloqueos en WhatsApp Business: guía para inmobiliarias](/blog/evitar-bloqueos-whatsapp-business-inmobiliaria). Ahí está el paso a paso para cuidar la calidad de tu número comercial.
 
-**¿Quieres que tu WhatsApp comercial viva protegido en la API oficial?** [Escríbenos y te mostramos cómo migrar](https://wa.me/573144267806?text=Hola%20equipo%20livvo%2C%20quiero%20saber%20c%C3%B3mo%20migrar%20mi%20WhatsApp%20comercial%20a%20la%20API%20oficial).
+**¿Quieres que tu WhatsApp comercial viva protegido en la API oficial?** [Escríbenos y te mostramos cómo migrar](https://wa.me/573228859035?text=Hola%20equipo%20livvo%2C%20quiero%20saber%20c%C3%B3mo%20migrar%20mi%20WhatsApp%20comercial%20a%20la%20API%20oficial).
 
 ## Fuentes
 

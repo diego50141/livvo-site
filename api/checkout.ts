@@ -22,7 +22,7 @@ const PORTALS_MONTHLY = 200000;
 const ANNUAL_MONTHS_PAID = 10;
 const MAX_SEATS = 60;
 
-const WHATSAPP_NUMBER = '573144267806';
+const WHATSAPP_NUMBER = '573228859035';
 const REDIRECT_URL = 'https://livvo.tech/gracias/';
 const HEADERS = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
 

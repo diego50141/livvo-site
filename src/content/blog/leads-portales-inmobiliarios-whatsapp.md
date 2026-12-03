@@ -94,7 +94,7 @@ El portal te da el contacto, pero la visita se gana en los primeros minutos de c
 
 Antes de decidir, calcula tu caso con el [Simulador de Costos de WhatsApp](/herramientas/simulador-costos-whatsapp). Usa las tarifas vigentes de Meta para Colombia y te muestra el costo mensual de tu operación.
 
-**¿Quieres que Luisa responda los leads de tus portales en segundos?** [Escríbenos y te mostramos cómo funciona](https://wa.me/573144267806?text=Hola%20equipo%20livvo%2C%20quiero%20responder%20con%20Luisa%20los%20leads%20que%20me%20llegan%20de%20los%20portales%20inmobiliarios).
+**¿Quieres que Luisa responda los leads de tus portales en segundos?** [Escríbenos y te mostramos cómo funciona](https://wa.me/573228859035?text=Hola%20equipo%20livvo%2C%20quiero%20responder%20con%20Luisa%20los%20leads%20que%20me%20llegan%20de%20los%20portales%20inmobiliarios).
 
 ## Fuentes
 

@@ -39,7 +39,7 @@ El color del cover procedural depende de la categoría (violeta solo para Agente
 4. Tablas comparativas como recurso recurrente: `| Aspecto | Opción A | Opción B |`. Una línea de nota debajo si aplica (dato metodológico, no cita: "Precios según... / Pesos con la TRM del [fecha]").
 5. Enlaces internos siempre como `[texto](/ruta)`, nunca URL pelada: a otros posts del blog, a `/agentes-ia`, `/plataforma-de-atencion-al-cliente`, `/herramientas/simulador-costos-whatsapp` y demás páginas de producto.
 6. **CTA final**: H2 con título propio del post (no genérico), párrafo reencuadrando el problema, bullets nombrando los dos productos con link — `[Luisa](/agentes-ia)...` y `[Livvo Chat](/plataforma-de-atencion-al-cliente)...` —, cierre con pregunta en **negrita** + link de WhatsApp:
-   `https://wa.me/573144267806?text=Hola%20equipo%20livvo%2C%20quiero%20...` (mensaje específico al tema del post, acentos codificados en UTF-8).
+   `https://wa.me/573228859035?text=Hola%20equipo%20livvo%2C%20quiero%20...` (mensaje específico al tema del post, acentos codificados en UTF-8).
 7. `## Fuentes` al final, solo si el post cita datos externos: lista plana `Fuente — descripción`, sin links y sin citas parentéticas intercaladas en el cuerpo (nada de "(Meta)", "(Coursiv)"). Si el post es puramente conceptual/de producto, se omite la sección.
 
 ### Tamaño de párrafo

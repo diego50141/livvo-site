@@ -85,7 +85,7 @@ Cuando entran decenas de leads al día, el cuello de botella es el primer minuto
 
 Antes de decidir, calcula tu caso con el [Simulador de Costos de WhatsApp](/herramientas/simulador-costos-whatsapp). Usa las tarifas vigentes de Meta para Colombia y te muestra el costo mensual de tu operación.
 
-**¿Quieres que Luisa atienda los leads de tu inmobiliaria en Bogotá?** [Escríbenos y te mostramos cómo funciona](https://wa.me/573144267806?text=Hola%20equipo%20livvo%2C%20quiero%20atender%20los%20leads%20de%20mi%20inmobiliaria%20en%20Bogot%C3%A1%20con%20Luisa).
+**¿Quieres que Luisa atienda los leads de tu inmobiliaria en Bogotá?** [Escríbenos y te mostramos cómo funciona](https://wa.me/573228859035?text=Hola%20equipo%20livvo%2C%20quiero%20atender%20los%20leads%20de%20mi%20inmobiliaria%20en%20Bogot%C3%A1%20con%20Luisa).
 
 ## Fuentes
 

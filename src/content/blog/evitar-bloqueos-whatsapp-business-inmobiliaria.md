@@ -177,7 +177,7 @@ Por eso construimos Livvo sobre la API oficial de WhatsApp Business, no sobre so
 
 WhatsApp es donde empieza la conversación. La operación comercial debería vivir en tu empresa.
 
-**¿Quieres que tu WhatsApp comercial quede protegido antes de la próxima ola de bloqueos?** [Escríbenos y te mostramos cómo migrar](https://wa.me/573144267806?text=Hola%20equipo%20livvo%2C%20quiero%20proteger%20el%20WhatsApp%20comercial%20de%20mi%20inmobiliaria).
+**¿Quieres que tu WhatsApp comercial quede protegido antes de la próxima ola de bloqueos?** [Escríbenos y te mostramos cómo migrar](https://wa.me/573228859035?text=Hola%20equipo%20livvo%2C%20quiero%20proteger%20el%20WhatsApp%20comercial%20de%20mi%20inmobiliaria).
 
 ## Fuentes
 

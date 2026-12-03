@@ -94,4 +94,4 @@ El mejor CRM es el que el equipo abre todos los días, y eso pasa cuando la conv
 
 Si quieres ver cómo se organiza tu portafolio, prueba el [Gestor de Propiedades](/herramientas/gestor-propiedades) gratis. Es la misma base de la que Luisa saca sus recomendaciones.
 
-**¿Quieres ver cómo se vería tu operación en un solo lugar?** [Escríbenos y te mostramos Livvo Chat](https://wa.me/573144267806?text=Hola%20equipo%20livvo%2C%20quiero%20ver%20c%C3%B3mo%20ser%C3%ADa%20mi%20operaci%C3%B3n%20inmobiliaria%20en%20Livvo%20Chat).
+**¿Quieres ver cómo se vería tu operación en un solo lugar?** [Escríbenos y te mostramos Livvo Chat](https://wa.me/573228859035?text=Hola%20equipo%20livvo%2C%20quiero%20ver%20c%C3%B3mo%20ser%C3%ADa%20mi%20operaci%C3%B3n%20inmobiliaria%20en%20Livvo%20Chat).

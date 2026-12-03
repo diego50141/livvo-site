@@ -133,7 +133,7 @@ En Livvo lo resolvemos con dos productos que trabajan juntos sobre la API oficia
 
 Se conecta con HubSpot, Wasi, Domus, Fincaraíz, Metrocuadrado y Ciencuadras, y puedes seguir usando el número que ya tienes. No hay que migrar de CRM ni cambiarle el número a tus clientes.
 
-**¿Quieres saber si te conviene más Luisa IA que el agente de Meta One?** [Escríbenos y te mostramos la diferencia](https://wa.me/573144267806?text=Hola%20equipo%20livvo%2C%20quiero%20saber%20si%20me%20conviene%20m%C3%A1s%20Luisa%20IA%20que%20el%20agente%20de%20Meta%20One).
+**¿Quieres saber si te conviene más Luisa IA que el agente de Meta One?** [Escríbenos y te mostramos la diferencia](https://wa.me/573228859035?text=Hola%20equipo%20livvo%2C%20quiero%20saber%20si%20me%20conviene%20m%C3%A1s%20Luisa%20IA%20que%20el%20agente%20de%20Meta%20One).
 
 ## Fuentes
 

@@ -103,7 +103,7 @@ Cargar, categorizar y enviar plantillas a mano consume tiempo, y un error de cat
 - [Luisa IA](/agentes-ia) responde y califica a cada lead en segundos, y agenda la visita para que el recordatorio salga a tiempo.
 - [Livvo Chat](/plataforma-de-atencion-al-cliente) te deja crear campañas con plantillas aprobadas por Meta y ver quién respondió, desde una bandeja compartida.
 
-**¿Quieres que te ayudemos a configurar tus plantillas y tus campañas?** [Escríbenos y las armamos contigo](https://wa.me/573144267806?text=Hola%20equipo%20livvo%2C%20quiero%20configurar%20plantillas%20de%20WhatsApp%20para%20mi%20inmobiliaria).
+**¿Quieres que te ayudemos a configurar tus plantillas y tus campañas?** [Escríbenos y las armamos contigo](https://wa.me/573228859035?text=Hola%20equipo%20livvo%2C%20quiero%20configurar%20plantillas%20de%20WhatsApp%20para%20mi%20inmobiliaria).
 
 ## Fuentes
 

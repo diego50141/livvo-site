@@ -66,4 +66,4 @@ Un lead bien calificado llega a la visita sabiendo qué quiere, y un asesor que 
 - [Luisa IA](/agentes-ia) hace estas preguntas en la conversación, califica cada lead, recomienda propiedades que encajan y agenda la visita en Google Calendar, 24/7.
 - [Livvo Chat](/plataforma-de-atencion-al-cliente) deja las respuestas en el embudo del equipo, con cada lead en su etapa y una bandeja compartida para los asesores.
 
-**¿Quieres que Luisa califique los leads de tu inmobiliaria?** [Escríbenos y te mostramos cómo funciona](https://wa.me/573144267806?text=Hola%20equipo%20livvo%2C%20quiero%20que%20Luisa%20califique%20los%20leads%20de%20mi%20inmobiliaria).
+**¿Quieres que Luisa califique los leads de tu inmobiliaria?** [Escríbenos y te mostramos cómo funciona](https://wa.me/573228859035?text=Hola%20equipo%20livvo%2C%20quiero%20que%20Luisa%20califique%20los%20leads%20de%20mi%20inmobiliaria).

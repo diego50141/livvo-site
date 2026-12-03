@@ -43,7 +43,7 @@ ${blog}
 
 ` + `## Contacto
 
-WhatsApp: https://wa.me/573144267806
+WhatsApp: https://wa.me/573228859035
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

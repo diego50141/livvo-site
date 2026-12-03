@@ -55,4 +55,4 @@ Por eso en Livvo llamamos a esto **Agentes IA** y no "chatbot" ni "empleado virt
 
 Si tu inmobiliaria ya probó un chatbot y no funcionó, vale la pena revisar si el problema fue la idea o la herramienta. Probablemente era la segunda.
 
-**¿Quieres ver a Luisa calificando un lead real en WhatsApp?** [Escríbenos y te mostramos una demo](https://wa.me/573144267806?text=Hola%20equipo%20livvo%2C%20quiero%20ver%20una%20demo%20de%20Luisa).
+**¿Quieres ver a Luisa calificando un lead real en WhatsApp?** [Escríbenos y te mostramos una demo](https://wa.me/573228859035?text=Hola%20equipo%20livvo%2C%20quiero%20ver%20una%20demo%20de%20Luisa).

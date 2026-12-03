@@ -91,4 +91,4 @@ El seguimiento falla cuando depende de la disponibilidad de una persona, y se so
 - [Luisa IA](/agentes-ia) responde en segundos, 24/7, califica cada lead, recomienda propiedades de tu portafolio y agenda la visita para que el primer contacto nunca espere.
 - [Livvo Chat](/plataforma-de-atencion-al-cliente) deja a todo el equipo en una bandeja compartida, con el embudo por etapa, el historial de cada cliente y reportes por asesor.
 
-**¿Quieres que ningún lead se quede sin seguimiento?** [Escríbenos y te mostramos cómo funciona](https://wa.me/573144267806?text=Hola%20equipo%20livvo%2C%20quiero%20que%20ning%C3%BAn%20lead%20de%20mi%20inmobiliaria%20se%20quede%20sin%20seguimiento).
+**¿Quieres que ningún lead se quede sin seguimiento?** [Escríbenos y te mostramos cómo funciona](https://wa.me/573228859035?text=Hola%20equipo%20livvo%2C%20quiero%20que%20ning%C3%BAn%20lead%20de%20mi%20inmobiliaria%20se%20quede%20sin%20seguimiento).
